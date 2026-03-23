@@ -1,17 +1,16 @@
 import React from 'react';
+import { TableHeaderRow, TableHeaderCell } from '@ui5/webcomponents-react';
 
 export function GuitarTableHeader(): React.ReactElement {
   return (
-    <thead>
-      <tr>
-        <th>#</th>
-        <th>Brand</th>
-        <th>Model</th>
-        <th>Type</th>
-        <th>Year</th>
-        <th>Price (USD)</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
+    <TableHeaderRow slot="headerRow">
+      <TableHeaderCell>#</TableHeaderCell>
+      <TableHeaderCell>Brand</TableHeaderCell>
+      <TableHeaderCell>Model</TableHeaderCell>
+      <TableHeaderCell>Type</TableHeaderCell>
+      <TableHeaderCell>Year</TableHeaderCell>
+      <TableHeaderCell>Price (USD)</TableHeaderCell>
+      <TableHeaderCell>Actions</TableHeaderCell>
+    </TableHeaderRow>
   );
 }

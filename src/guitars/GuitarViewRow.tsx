@@ -1,6 +1,9 @@
 import React from 'react';
+import { TableRow, TableCell, Button } from '@ui5/webcomponents-react';
+import '@ui5/webcomponents-icons/dist/edit.js';
+import '@ui5/webcomponents-icons/dist/decline.js';
 import { Guitar, GuitarId } from './types';
-import { priceClass, formatPrice } from './guitarUtils';
+import { formatPrice } from './guitarUtils';
 
 export interface GuitarViewRowProps {
   guitar: Guitar;
@@ -12,20 +15,18 @@ export interface GuitarViewRowProps {
 }
 
 export function GuitarViewRow({ guitar, index, isFocused, onFocus, onEdit, onDelete }: GuitarViewRowProps): React.ReactElement {
-  const rowClass = isFocused ? 'row-focused' : index % 2 === 0 ? 'row-even' : 'row-odd';
-
   return (
-    <tr className={rowClass} onClick={() => onFocus(index)} style={{ cursor: 'default' }}>
-      <td>{guitar.id}</td>
-      <td>{guitar.brand}</td>
-      <td>{guitar.model}</td>
-      <td className={guitar.type === 'Electric' ? 'cell-electric' : 'cell-acoustic'}>{guitar.type}</td>
-      <td className="cell-year">{guitar.year}</td>
-      <td className={priceClass(guitar.price)}>{formatPrice(guitar.price)}</td>
-      <td>
-        <button className="btn btn-edit" onClick={() => onEdit(guitar)}>Edit</button>
-        <button className="btn btn-delete" onClick={() => onDelete(guitar.id)}>Delete</button>
-      </td>
-    </tr>
+    <TableRow onClick={() => onFocus(index)}>
+      <TableCell>{guitar.id}</TableCell>
+      <TableCell>{guitar.brand}</TableCell>
+      <TableCell>{guitar.model}</TableCell>
+      <TableCell>{guitar.type}</TableCell>
+      <TableCell>{guitar.year}</TableCell>
+      <TableCell>{formatPrice(guitar.price)}</TableCell>
+      <TableCell>
+        <Button design="Transparent" icon="sap-icon://edit" tooltip="Edit" onClick={() => onEdit(guitar)} />
+        <Button design="Negative" icon="sap-icon://decline" tooltip="Delete" onClick={() => onDelete(guitar.id)} />
+      </TableCell>
+    </TableRow>
   );
 }

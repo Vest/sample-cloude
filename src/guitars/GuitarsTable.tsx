@@ -1,4 +1,5 @@
 import React from 'react';
+import { Table, Title } from '@ui5/webcomponents-react';
 import '../GuitarsTable.css';
 import { initialGuitars } from './guitarData';
 import { useGuitarCollection } from './useGuitarCollection';
@@ -12,7 +13,7 @@ function GuitarsTable() {
   const { guitars, editingId, editValues, startEdit, cancelEdit, saveEdit, deleteGuitar, handleChange } =
     useGuitarCollection(initialGuitars);
 
-  const { focusedIndex, setFocusedIndex, tableBodyRef, handleTableKeyDown, notifyDelete } =
+  const { focusedIndex, setFocusedIndex, notifyDelete } =
     useKeyboardNav(guitars.length, editingId !== null);
 
   const handleDelete = (id: number) => {
@@ -22,38 +23,35 @@ function GuitarsTable() {
   };
 
   return (
-    <div className="guitars-wrapper">
+    <div style={{ padding: '2rem' }}>
       <UserBanner />
-      <h2>Guitar Collection</h2>
-      <table className="guitars-table">
+      <Title level="H2" style={{ marginBottom: '1rem' }}>Guitar Collection</Title>
+      <Table>
         <GuitarTableHeader />
-        <tbody ref={tableBodyRef} tabIndex={0} onKeyDown={handleTableKeyDown}>
-          {guitars.map((guitar, index) => {
-            const isEditing = editingId === guitar.id;
+        {guitars.map((guitar, index) => {
+          const isEditing = editingId === guitar.id;
 
-            return isEditing && editValues ? (
-              <GuitarEditRow
-                key={guitar.id}
-                editValues={editValues}
-                onSave={saveEdit}
-                onCancel={cancelEdit}
-                onChange={handleChange}
-              />
-            ) : (
-              <GuitarViewRow
-                key={guitar.id}
-                guitar={guitar}
-                index={index}
-                isFocused={focusedIndex === index}
-                onFocus={setFocusedIndex}
-                onEdit={startEdit}
-                onDelete={handleDelete}
-              />
-            );
-          })}
-        </tbody>
-      </table>
-      <div className="guitars-hint">Use ↑ ↓ arrow keys to navigate rows. Click the table to focus it.</div>
+          return isEditing && editValues ? (
+            <GuitarEditRow
+              key={guitar.id}
+              editValues={editValues}
+              onSave={saveEdit}
+              onCancel={cancelEdit}
+              onChange={handleChange}
+            />
+          ) : (
+            <GuitarViewRow
+              key={guitar.id}
+              guitar={guitar}
+              index={index}
+              isFocused={focusedIndex === index}
+              onFocus={setFocusedIndex}
+              onEdit={startEdit}
+              onDelete={handleDelete}
+            />
+          );
+        })}
+      </Table>
     </div>
   );
 }
